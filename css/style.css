@@ -126,18 +126,21 @@ section { padding: 7rem 0; }
     font-weight: 800; line-height: 1.1; margin-bottom: 3rem;
 }
 
-/* ── REVEALS ── */
-.clip-reveal {
+/* ── REVEALS ──
+   Hidden-until-scrolled-into-view state only applies once js/main.js
+   confirms it's running (adds .js to <html>). If the script fails to
+   load, content stays visible instead of being stuck at opacity:0 forever. */
+.js .clip-reveal {
     clip-path: inset(0 100% 0 0); opacity: 0;
     transition: clip-path .9s cubic-bezier(.77,0,.175,1), opacity .05s;
 }
-.clip-reveal.on { clip-path: inset(0 0% 0 0); opacity: 1; }
+.js .clip-reveal.on { clip-path: inset(0 0% 0 0); opacity: 1; }
 
-.up-reveal {
+.js .up-reveal {
     transform: translateY(36px); opacity: 0;
     transition: transform .8s cubic-bezier(.22,1,.36,1), opacity .8s;
 }
-.up-reveal.on { transform: translateY(0); opacity: 1; }
+.js .up-reveal.on { transform: translateY(0); opacity: 1; }
 
 /* ── BUTTONS ── */
 .btn {

@@ -2,6 +2,11 @@
    damia.dev — site scripts
    ───────────────────────────────────────────── */
 
+// Marks that JS is running so css/style.css can arm the scroll-reveal
+// animations. If this file fails to load, content stays visible instead
+// of being stuck hidden (see .js .clip-reveal / .js .up-reveal in the CSS).
+document.documentElement.classList.add('js');
+
 /* ── DATA ── */
 
 const deviconUrl = icon =>
@@ -190,6 +195,20 @@ document.querySelectorAll('.clip-reveal,.up-reveal').forEach(el => {
     el.dataset.d = Array.from(siblings).indexOf(el) * 90;
     revealObserver.observe(el);
 });
+
+// Fallback: some ad-blockers / privacy extensions neuter IntersectionObserver
+// (treated as a scroll-tracking API), so its callback silently never fires.
+// On scroll, force-reveal anything already on screen that the observer missed —
+// content should never be able to get stuck invisible.
+function revealVisibleFallback() {
+    document.querySelectorAll('.clip-reveal:not(.on), .up-reveal:not(.on)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('on');
+    });
+}
+window.addEventListener('scroll', revealVisibleFallback, { passive: true });
+window.addEventListener('load', revealVisibleFallback);
+revealVisibleFallback();
 
 /* ── PROJECTS DRAG-SCROLL ── */
 
