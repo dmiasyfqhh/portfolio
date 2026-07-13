@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damia Syafiqah — Developer</title>
+    <meta name="description" content="Damia Syafiqah — Junior Mobile & Web Developer based in Putrajaya, Malaysia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Film-grain overlay -->
+<svg class="grain" xmlns="http://www.w3.org/2000/svg">
+    <filter id="gf">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gf)"/>
+</svg>
+
+<!-- Custom cursor (mouse devices only) -->
+<div class="cur-dot"  id="cursorDot"></div>
+<div class="cur-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+    <a href="#hero" class="logo">damia.dev</a>
+    <ul class="nav-links">
+        <li><a href="#hero"       class="nav-link">Home</a></li>
+        <li><a href="#about"      class="nav-link">About</a></li>
+        <li><a href="#skills"     class="nav-link">Skills</a></li>
+        <li><a href="#projects"   class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact"    class="nav-link">Contact</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+    </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+    <div class="orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="container">
+        <div class="hero-inner">
+            <div class="badge"><span class="bdot"></span>Available for Work — Putrajaya, Malaysia</div>
+            <h1 class="hero-name" id="hName">
+                <span class="hline" data-t="DAMIA">DAMIA</span><br>
+                <span class="hline acc" data-t="SYAFIQAH">SYAFIQAH</span>
+            </h1>
+            <p class="hero-sub">Junior Developer — <span class="hi">Flutter</span> · Python · Firebase</p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-fill mag">View Projects</a>
+                <a href="mailto:damiasyafiqah1042@gmail.com" class="btn btn-ghost mag">Hire Me</a>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-ind"><span class="scroll-line"></span>SCROLL</div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="pic-wrap up-reveal">
+                <img src="assets/images/profile.jpg" alt="Damia Syafiqah">
+                <div class="pic-border"></div>
+            </div>
+            <div>
+                <div class="label clip-reveal">// about me</div>
+                <h2 class="heading clip-reveal">Building apps<br>that actually work.</h2>
+                <p class="about-p up-reveal">Fresh CS grad from UiTM, specialising in Mobile Computing (<strong>CGPA 3.51, Dean's List four semesters</strong>). I build full-scale apps — not just hello worlds.</p>
+                <p class="about-p up-reveal">During my internship I was the <strong>sole developer</strong> behind QudwahFlix — a live streaming platform with payments, push notifications, and a full web admin. My FYP won <strong>Gold at i-SPIKE 2025</strong>.</p>
+                <p class="about-p up-reveal">Based in Putrajaya, actively looking for junior mobile or web roles nearby.</p>
+                <div class="stats up-reveal">
+                    <div><span class="stat-n">3.51</span><span class="stat-l">CGPA</span></div>
+                    <div><span class="stat-n">4×</span><span class="stat-l">Dean's List</span></div>
+                    <div><span class="stat-n">🥇</span><span class="stat-l">i-SPIKE 2025</span></div>
+                </div>
+                <div class="about-cta up-reveal">
+                    <a href="https://github.com/dmiasyfqhh" target="_blank" rel="noopener" class="btn btn-ghost mag"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://linkedin.com/in/damia-syafiqah" target="_blank" rel="noopener" class="btn btn-ghost mag"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── SKILLS (chips rendered from js/main.js) ─── -->
+<section id="skills">
+    <div class="container">
+        <div class="label clip-reveal">// tech stack</div>
+        <h2 class="heading clip-reveal">Tools I work with.</h2>
+    </div>
+    <div class="mtrack"></div>
+    <div class="mtrack rev"></div>
+</section>
+
+<!-- ─── PROJECTS (cards rendered from js/main.js) ─── -->
+<section id="projects">
+    <div class="container">
+        <div class="label clip-reveal">// projects</div>
+        <h2 class="heading clip-reveal">Things I've built.</h2>
+    </div>
+    <div class="drag-hint">
+        <div class="arrows"><span></span><span></span><span></span></div>
+        drag to explore
+    </div>
+    <div class="pscroll" id="pscroll"></div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+    <div class="container">
+        <div class="label clip-reveal">// experience</div>
+        <h2 class="heading clip-reveal">Journey so far.</h2>
+        <div class="tline">
+
+            <div class="titem up-reveal">
+                <span class="tdate">May 2026</span>
+                <h3 class="ttitle">Flutter & Dart — The Complete Guide</h3>
+                <div class="tsub">Udemy Certification</div>
+                <p class="tbody">Completed advanced Flutter certification. Credential: UC-9c99186e-d27f-44ff-a4c3-194d79c2e8e1</p>
+            </div>
+
+            <div class="titem up-reveal">
+                <span class="tdate">Sep 2025</span>
+                <h3 class="ttitle">Gold Award — i-SPIKE 2025</h3>
+                <div class="tsub">3rd International Exhibition & Symposium · UiTM Kedah</div>
+                <p class="tbody">Gold in Category 1: Science & Technology (Young Inventor) for SpeakEasy Nihongo.</p>
+            </div>
+
+            <div class="titem up-reveal">
+                <span class="tdate">Sep 2025 – Feb 2026</span>
+                <h3 class="ttitle">Mobile App Developer Intern</h3>
+                <div class="tsub">CMN Alqudwah Learning · Bangi, Selangor</div>
+                <p class="tbody">Sole Flutter developer — built and delivered QudwahFlix (Android) and QudwahFlix Admin (Flutter Web). Full Firebase stack, SenangPay via PHP + Node.js, role-based admin auth.</p>
+            </div>
+
+            <div class="titem up-reveal">
+                <span class="tdate">May 2025</span>
+                <h3 class="ttitle">Introduction to IoT and Digital Transformation</h3>
+                <div class="tsub">Cisco Networking Academy</div>
+                <p class="tbody">Certification in IoT fundamentals and digital transformation.</p>
+            </div>
+
+            <div class="titem up-reveal">
+                <span class="tdate">Oct 2022 – Feb 2026</span>
+                <h3 class="ttitle">BSc Computer Science (Mobile Computing)</h3>
+                <div class="tsub">Universiti Teknologi MARA (UiTM)</div>
+                <p class="tbody">CGPA 3.51 · Dean's List 4 semesters · FYP: SpeakEasy Nihongo (Gold, i-SPIKE 2025)</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+    <div class="container">
+        <div class="label clip-reveal">// contact</div>
+        <h2 class="ct-heading clip-reveal">Let's<br>Talk.</h2>
+        <p class="ct-sub up-reveal">Open to junior mobile & web roles — Putrajaya / Bangi / Klang Valley</p>
+        <a href="mailto:damiasyafiqah1042@gmail.com" class="ct-email up-reveal mag">damiasyafiqah1042@gmail.com</a>
+        <div class="socials up-reveal">
+            <a href="https://github.com/dmiasyfqhh" target="_blank" rel="noopener" class="soc mag" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/damia-syafiqah" target="_blank" rel="noopener" class="soc mag" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="tel:+60162652975" class="soc mag" aria-label="Phone"><i class="fas fa-phone"></i></a>
+        </div>
+    </div>
+</section>
+
+<footer><div class="container"><p>&copy; 2026 Damia Syafiqah · Built with curiosity and code.</p></div></footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
